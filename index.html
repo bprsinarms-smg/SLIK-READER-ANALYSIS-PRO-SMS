@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e31">
+  <meta name="description" content="SLIK Reader & Analysis Pro - pembaca SLIK dan laporan Collection lengkap lokal">
+  <title>SLIK Reader & Analysis Pro</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div><strong>SLIK READER</strong><span>ANALYSIS PRO</span></div>
+      </div>
+      <nav>
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-view="upload"><span>⇧</span> Upload PDF SLIK</button>
+        <button class="nav-link" data-view="facilities"><span>▤</span> Data Fasilitas</button>
+        <button class="nav-link" data-view="collection"><span>◉</span> Analisis Collection</button>
+        <button class="nav-link" data-view="compare"><span>⇄</span> Perbandingan SLIK</button>
+        <button class="nav-link" data-view="reports"><span>▧</span> Export Laporan</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span> Pemrosesan di perangkat
+        <small>Dokumen tidak dikirim ke server.</small>
+      </div>
+      <div class="sidebar-footer">SLIK READER & ANALYSIS PRO<br><small>Versi 1.1.0 • Comprehensive Report</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Buka menu">☰</button>
+        <div><div class="eyebrow">CREDIT INFORMATION WORKSPACE</div><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions">
+          <span class="local-pill"><i></i> LOCAL MODE</span>
+          <button class="btn btn-outline" id="installBtn" hidden>Pasang Aplikasi</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome">
+          <div><div class="eyebrow gold">SLIK ANALYSIS CENTER</div><h2>Selamat datang.</h2><p>Unggah PDF SLIK untuk mulai membaca fasilitas kredit dan menyusun analisis Collection.</p></div>
+          <button class="btn btn-gold" data-go="upload">＋ Upload PDF SLIK</button>
+        </div>
+        <div class="notice"><strong>Catatan akurasi:</strong> hasil ekstraksi adalah draf yang wajib diverifikasi terhadap PDF asli. Format SLIK dapat berbeda; aplikasi tidak membuat kesimpulan kredit otomatis sebagai keputusan pemberian kredit.</div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>JUMLAH FASILITAS</span><strong id="statFacilities">0</strong><small>Hasil pembacaan</small></article>
+          <article class="stat-card"><span>TOTAL PLAFON</span><strong id="statPlafon">Rp0</strong><small>Akumulasi fasilitas terbaca</small></article>
+          <article class="stat-card"><span>TOTAL BAKI DEBET</span><strong id="statBaki">Rp0</strong><small>Akumulasi baki debet</small></article>
+          <article class="stat-card"><span>FASILITAS KOL 2–5</span><strong id="statBad">0</strong><small>Perlu pemeriksaan</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-head"><div><h3>Ringkasan Kolektibilitas</h3><p>Distribusi berdasarkan data fasilitas yang berhasil dikenali.</p></div></div>
+            <div class="kol-list" id="kolSummary">
+              <div class="empty-state compact">Belum ada data SLIK. Unggah PDF untuk memulai.</div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><h3>Dokumen Terakhir</h3><p>Riwayat pemrosesan di perangkat ini.</p></div></div>
+            <div id="recentDocs" class="recent-list"><div class="empty-state compact">Belum ada dokumen.</div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-upload">
+        <div class="section-intro"><div><div class="eyebrow gold">DOCUMENT INGESTION</div><h2>Upload & Baca PDF SLIK</h2><p>Pilih PDF berbasis teks. Dokumen hasil scan memerlukan OCR eksternal atau proses pengenalan tambahan.</p></div></div>
+        <div class="upload-zone" id="dropZone">
+          <div class="upload-icon">⇧</div><h3>Tarik PDF ke area ini</h3><p>atau pilih file dari komputer. Maksimum 30 MB per file.</p>
+          <label class="btn btn-gold file-label">Pilih PDF<input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple></label>
+          <small>PDF diproses di browser. Jangan unggah dokumen yang tidak berwenang Anda akses.</small>
+        </div>
+        <div class="progress-wrap" id="progressWrap" hidden><div class="progress-top"><strong id="progressText">Menyiapkan...</strong><span id="progressPct">0%</span></div><div class="progress"><i id="progressBar"></i></div></div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Hasil pembacaan</h3><p>Periksa setiap nilai sebelum digunakan.</p></div><button class="btn btn-outline btn-sm" id="clearDataBtn">Hapus data lokal</button></div>
+          <div id="uploadResults" class="empty-state">Belum ada dokumen yang diproses.</div>
+        </div>
+        <div class="notice warning"><strong>Penting:</strong> aplikasi versi awal mengenali teks dan pola umum pada PDF. Tabel yang terpecah, PDF scan, sandi dokumen, atau variasi tata letak dapat menyebabkan data tidak terbaca sempurna. Jangan gunakan hasil tanpa rekonsiliasi manual.</div>
+      </section>
+
+      <section class="view" id="view-facilities">
+        <div class="section-intro"><div><div class="eyebrow gold">FACILITY REGISTER</div><h2>Data Fasilitas Kredit</h2><p>Seluruh fasilitas yang terdeteksi dari dokumen yang diproses.</p></div><button class="btn btn-outline" id="downloadCsvBtn">Unduh CSV</button></div>
+        <div class="filter-row"><input id="facilitySearch" type="search" placeholder="Cari bank, jenis fasilitas, atau kolektibilitas..."><select id="kolFilter"><option value="">Semua kolektibilitas</option><option value="1">Kol 1</option><option value="2">Kol 2</option><option value="3">Kol 3</option><option value="4">Kol 4</option><option value="5">Kol 5</option></select></div>
+        <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Pelapor / Bank</th><th>Jenis Fasilitas</th><th>Plafon</th><th>Baki Debet</th><th>Kol</th><th>Tunggakan Hari</th><th>Status</th></tr></thead><tbody id="facilityBody"><tr><td colspan="7" class="empty-cell">Belum ada fasilitas.</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="view" id="view-collection">
+        <div class="section-intro"><div><div class="eyebrow gold">COLLECTION REVIEW</div><h2>Analisis Collection</h2><p>Daftar perhatian berdasarkan indikator yang tersedia pada PDF.</p></div></div>
+        <div class="notice"><strong>Interpretasi:</strong> kolektibilitas dan tunggakan pada SLIK merupakan informasi sesuai tanggal pelaporan. Ini bukan bukti posisi tunggakan saat ini. Lakukan konfirmasi kepada pelapor/debitur sesuai kewenangan.</div>
+        <div class="stats-grid three">
+          <article class="stat-card"><span>FASILITAS KOL 2–5</span><strong id="colRiskCount">0</strong><small>Perlu ditelaah</small></article>
+          <article class="stat-card"><span>TOTAL TUNGGAKAN TERBACA</span><strong id="colArrears">Rp0</strong><small>Jika tersedia dalam PDF</small></article>
+          <article class="stat-card"><span>DATA BELUM LENGKAP</span><strong id="colIncomplete">0</strong><small>Perlu verifikasi manual</small></article>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h3>Daftar pemeriksaan Collection</h3><p>Prioritas pemeriksaan, bukan penetapan risiko final.</p></div></div><div id="collectionList" class="empty-state">Belum ada data untuk dianalisis.</div></div>
+      </section>
+
+      <section class="view" id="view-compare">
+        <div class="section-intro"><div><div class="eyebrow gold">PERIOD COMPARISON</div><h2>Perbandingan SLIK</h2><p>Bandingkan dokumen yang diproses pada perangkat ini.</p></div></div>
+        <div class="compare-controls"><label>Dokumen awal<select id="compareA"></select></label><label>Dokumen pembanding<select id="compareB"></select></label><button class="btn btn-gold" id="compareBtn">Bandingkan</button></div>
+        <div id="compareResult" class="panel empty-state">Simpan minimal dua dokumen SLIK untuk melakukan perbandingan.</div>
+        <div class="notice warning">Perbandingan hanya dapat dilakukan bila kedua PDF memiliki identitas debitur yang sama dan data dapat diekstrak secara memadai. Perubahan dapat disebabkan perbedaan tanggal pelaporan atau cakupan fasilitas.</div>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="section-intro"><div><div class="eyebrow gold">REPORT CENTER</div><h2>Export Laporan</h2><p>Buat rekap yang dapat diperiksa dan diarsipkan.</p></div></div>
+        <div class="report-grid">
+          <article class="report-card"><div class="report-symbol green">XLS</div><h3>Rekap Excel</h3><p>Ringkasan, fasilitas, kolektibilitas, dan catatan pemeriksaan.</p><button class="btn btn-gold" id="exportExcelBtn">Export Excel</button></article>
+          <article class="report-card"><div class="report-symbol red">PDF</div><h3>Laporan PDF</h3><p>Laporan lengkap: ringkasan eksekutif, data debitur, seluruh rincian fasilitas, riwayat bulanan, dan analisis Collection.</p><button class="btn btn-outline" id="exportPdfBtn">Export PDF</button></article>
+        </div>
+        <div class="panel report-preview" id="reportPreview"><div class="empty-state">Unggah PDF SLIK untuk melihat pratinjau laporan lengkap.</div></div>
+        <div class="notice">Laporan memuat identitas, ringkasan, seluruh fasilitas, rincian parameter, riwayat kolektibilitas bulanan, dan daftar perhatian Collection. Ekspor dilakukan di browser; simpan file di lokasi aman dan bagikan hanya kepada pihak berwenang.</div>
+      </section>
+
+      <footer class="main-footer">SLIK READER & ANALYSIS PRO <span>•</span> Data diproses lokal <span>•</span> Verifikasi dokumen sumber wajib dilakukan</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- PDF.js loads with a fallback source. Export libraries load from CDN. -->
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
