@@ -1,6 +1,6 @@
 {
-  "name": "SLIK Reader & Analysis Pro",
-  "short_name": "SLIK Reader SMS",
+  "name": "SLIK Reader & Analysis Pro SMS",
+  "short_name": "SLIK READER SMS",
   "description": "Pembaca dan rekap SLIK lokal untuk analisis Collection",
   "start_url": "./index.html",
   "scope": "./",
